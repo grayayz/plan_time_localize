@@ -1,7 +1,4 @@
 """Problem 2: forward/backward speed passes along a fixed straight joint-space segment.
-
-Run: python3 q2_speed_profile.py
-Check the TODOs against data/speed_limits.json and the starter README.
 """
 import csv
 import json
@@ -128,7 +125,7 @@ def write_csv(path, s, t, v, a):
                          f"{q[i, 0]:.6f}", f"{q[i, 1]:.6f}", ai])
 
 def main():
-    # TODO: confirm the segment with edge_free(ArmScene("A"), QA, QB)
+    #confirm the segment with edge_free(ArmScene("A"), QA, QB)
     s = build_knots()
     cap = knot_caps(s)
     wbar = cap ** 2
