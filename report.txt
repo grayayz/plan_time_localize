@@ -1,7 +1,7 @@
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Problem 1
 
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Problem 2
 
 -Method: We sampled the straight segment from qA = (−1.1, 0) to qB = (−1.8, 2.4), with L = 2.5 rad, at 51 knots spaced 0.05 rad apart. 
@@ -20,16 +20,16 @@ Problem 2
         First braking interval (before slow zone) starts: s = 0.60 rad
         Total travel time: 6.570 s
         Acceleration range: −0.40 to +0.50  
-    • The prediction held: braking started 0.25 rad earlier and the trip took 0.576 s longer. With b = 0.40 the arm never reaches the 0.70 rad/s cap in the second stretch (peak 0.693         rad/s at s = 1.90), because there isn't enough distance between the slow zone and the final stop. 
-    • All checks passed for both cases: endpoint poses match qA and qB, endpoint speeds are zero, every Δt is positive, v never exceeds the caps, accelerations stay within bounds [−b,         a₊], and no interval was flagged.
-    • Forward-only profile: The forward pass enforces only the cap and a₊, so it cruises at 0.70 rad/s and then drops to 0.25 rad/s in a single 0.05 rad step. That implies an                 acceleration of about −4.3 rad/s², several times the braking limit, and the final stop is worse at about −4.9 rad/s². The backward pass fixes this by looking ahead.
-    • Corner: On a sharp corner of the Q1 path, the joint-space direction changes instantly, which would require an instantaneous change in joint velocity. The arm must therefore come to     rest at the corner, or the path must be smoothed so it passes through at nonzero speed.
+    • The prediction held: braking started 0.25 rad earlier and the trip took 0.576 s longer. With b = 0.40 the arm never reaches the 0.70 rad/s cap in the second stretch (peak 0.693 rad/s at s = 1.90), because there isn't enough distance between the slow zone and the final stop. 
+    • All checks passed for both cases: endpoint poses match qA and qB, endpoint speeds are zero, every Δt is positive, v never exceeds the caps, accelerations stay within bounds [−b, a₊], and no interval was flagged.
+    • Forward-only profile: The forward pass enforces only the cap and a₊, so it cruises at 0.70 rad/s and then drops to 0.25 rad/s in a single 0.05 rad step. That implies an acceleration of about −4.3 rad/s², several times the braking limit, and the final stop is worse at about −4.9 rad/s². The backward pass fixes this by looking ahead.
+    • Corner: On a sharp corner of the Q1 path, the joint-space direction changes instantly, which would require an instantaneous change in joint velocity. The arm must therefore come to rest at the corner, or the path must be smoothed so it passes through at nonzero speed.
     • Figure: speed vs. distance (caps, both final profiles, forward-only). The joint-angle plot is optional if you're short on space.
 
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Problem 3
 
--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Problem 4
 
 -Method: We used 300 particles and a local numpy generator seeded 0, 1, and 2.
