@@ -132,8 +132,9 @@ def main():
 
     # forward-only profile (for the plot and the braking-limit explanation)
     w_fwd = forward_only(s, wbar)
-    v_fwd, _, _, _, _ = timing(s, w_fwd)
-
+    v_fwd, a_fwd, _, _, _ = timing(s, w_fwd)
+    print(f"forward-only min accel: {a_fwd.min():.3f}")
+    
     # final profiles for both braking limits
     results = {}
     for b in BRAKES:

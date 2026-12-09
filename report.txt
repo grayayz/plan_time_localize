@@ -1,0 +1,57 @@
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Problem 1
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Problem 2
+
+-Method: We sampled the straight segment from qA = (−1.1, 0) to qB = (−1.8, 2.4), with L = 2.5 rad, at 51 knots spaced 0.05 rad apart. 
+    Each interior knot takes the lower of its two adjacent interval caps (0.70 rad/s nominal, 0.25 rad/s for 1.15 ≤ s ≤ 1.45), and endpoints are 0. 
+    Working in w = v², the forward pass applies w[i+1] = min(w̄[i+1], w[i] + 2a₊Δs) with a₊ = 0.50, and the backward pass applies w[i] = min(w[i], w[i+1] + 2bΔs) from the last knot toward the start, for b = 0.75 and b = 0.40. 
+    Interval time is Δt = 2Δs/(vᵢ + vᵢ₊₁) and acceleration is aᵢ = (wᵢ₊₁ − wᵢ)/(2Δs).
+
+-Prediction (made before running b = 0.40): Weaker braking needs more distance to shed the same speed, so braking should begin earlier and total time should increase.
+
+-Results:
+    (1) b = 0.75
+        First braking interval (before slow zone) starts: s = 0.85 rad
+        Total travel time: 5.994 s
+        Acceleration range: −0.75 to +0.50
+    (2) b = 0.40
+        First braking interval (before slow zone) starts: s = 0.60 rad
+        Total travel time: 6.570 s
+        Acceleration range: −0.40 to +0.50  
+    • The prediction held: braking started 0.25 rad earlier and the trip took 0.576 s longer. With b = 0.40 the arm never reaches the 0.70 rad/s cap in the second stretch (peak 0.693 rad/s at s = 1.90), because there isn't enough distance between the slow zone and the final stop. 
+    • All checks passed for both cases: endpoint poses match qA and qB, endpoint speeds are zero, every Δt is positive, v never exceeds the caps, accelerations stay within bounds [−b, a₊], and no interval was flagged.
+    • Forward-only profile: The forward pass enforces only the cap and a₊, so it cruises at 0.70 rad/s and then drops to 0.25 rad/s in a single 0.05 rad step. That implies an acceleration of about −4.3 rad/s², several times the braking limit, and the final stop is worse at about −4.9 rad/s². The backward pass fixes this by looking ahead.
+    • Corner: On a sharp corner of the Q1 path, the joint-space direction changes instantly, which would require an instantaneous change in joint velocity. The arm must therefore come to rest at the corner, or the path must be smoothed so it passes through at nonzero speed.
+    • Figure: speed vs. distance (caps, both final profiles, forward-only). The joint-angle plot is optional if you're short on space.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Problem 3
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Problem 4
+
+-Method: We used 300 particles and a local numpy generator seeded 0, 1, and 2.
+    Initial particles were drawn from the supplied Gaussian with headings wrapped.
+    At each step, every particle received its own odometry draw from N(o, M) and was moved with f.
+    Weights were the product of independent Gaussian bearing likelihoods (variances 0.0009) on wrapped residuals, computed in log space and normalized after subtracting the maximum.
+    ESS = 1/Σwᵢ² was recorded before resampling. The estimate is the weighted mean of x and y and the circular mean of heading.
+    We resampled systematically with one offset u₀ ∈ [0, 1/N). No normalization failures or undefined mean directions occurred in any seed. The fallback for an undefined mean direction is the previous heading estimate.
+
+-Results:
+    (1) Seed = 0
+        Min ESS: 12.2
+        Final estimate (x, y, θ) at step 20: (2.016, 2.069, −1.547)
+    (2) Seed = 1
+        Min ESS: 18.6
+        Final estimate (x, y, θ) at step 20: (1.995, 2.100, −1.553)
+    (3) Seed = 2
+        Min ESS: 20.9
+        Final estimate (x, y, θ) at step 20: (2.034, 2.051, −1.547)
+    • All three seeds trace the same loop: east, north, west, then south, with the three roughly 90° turns at steps 6, 11, and 16. Heading passes through π and wraps from +3.12 at step 14 to −3.12 at step 15 without a jump. The seeds agree at step 20 to within about 0.04 m and 0.006 rad. 
+    • ESS is lowest at step 1 (about 19 and 21 for seeds 1 and 2), where the broad initial cloud meets precise bearings, and dips again around steps 11 and 12 (about 24 to 26 at step 12).
+    • Limits: The log contains no ground truth, so agreement across seeds shows consistency, not accuracy. ESS also can't tell us why it dips at steps 11 and 12.
+    • Figure: ESS vs. step for one labeled seed, which Problem 5 needs anyway.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Problem 5
